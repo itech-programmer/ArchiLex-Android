@@ -6,6 +6,9 @@ import uz.qubemelon.archilex.domain.model.WordItem
 
 interface DictionaryRepository {
     suspend fun getWordResult(
-        word: String
+        word: String,
+        lang: String
     ): Flow<Result<WordItem>>
+
+    suspend fun sendFeedback(message: String, email: String?): Result<Unit>
 }

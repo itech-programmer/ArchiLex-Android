@@ -28,6 +28,7 @@ class MainViewModel @Inject constructor(
 
     sealed class UiEvent {
         data class ShowToast(val message: String) : UiEvent()
+        data object FeedbackSent : UiEvent()
     }
 
     private val _uiEvent = MutableSharedFlow<UiEvent>()
@@ -48,7 +49,10 @@ class MainViewModel @Inject constructor(
 
                 searchJob?.cancel()
                 searchJob = viewModelScope.launch {
-                    loadWordResult(word)
+                    loadWordResult(
+                        word = word,
+                        lang = mainState.value.selectedLanguage.apiValue
+                    )
                 }
             }
 
@@ -57,11 +61,32 @@ class MainViewModel @Inject constructor(
                     it.copy(inputWord = event.inputWord)
                 }
             }
+
+            is MainEvent.OnLanguageSelect -> {
+                _mainState.update {
+                    it.copy(selectedLanguage = event.language)
+                }
+            }
+
+            is MainEvent.OnSendFeedback -> {
+                viewModelScope.launch {
+                    when (val result = repository.sendFeedback(event.message, event.email)) {
+                        is Result.Success -> {
+                            _uiEvent.emit(UiEvent.ShowToast("Feedback sent"))
+                            _uiEvent.emit(UiEvent.FeedbackSent)
+                        }
+                        is Result.Error -> {
+                            _uiEvent.emit(UiEvent.ShowToast(result.message ?: "Error"))
+                        }
+                        else -> {}
+                    }
+                }
+            }
         }
     }
 
-    private suspend fun loadWordResult(word: String) {
-        repository.getWordResult(word = word)
+    private suspend fun loadWordResult(word: String, lang: String) {
+        repository.getWordResult(word = word, lang = lang)
             .flowOn(Dispatchers.IO)
             .collect { wordItemResult ->
                 when (wordItemResult) {

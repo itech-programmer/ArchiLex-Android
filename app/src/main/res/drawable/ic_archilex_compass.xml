@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <group
+        android:scaleX="0.78"
+        android:scaleY="0.78"
+        android:translateX="56"
+        android:translateY="56">
+    <!-- Top ring -->
+    <path
+        android:fillColor="#FF60A5FA"
+        android:pathData="M256,68
+            a44,44 0 1,0 0,88
+            a44,44 0 1,0 0,-88z
+            M256,92
+            a20,20 0 1,1 0,40
+            a20,20 0 1,1 0,-40z" />
+
+    <!-- Small stem -->
+    <path
+        android:fillColor="#FF60A5FA"
+        android:pathData="M246,152 h20 v32 h-20z" />
+
+    <!-- Compass body (legs) -->
+    <path
+        android:fillColor="#FF60A5FA"
+        android:pathData="M184,200
+            c-22,0 -40,18 -40,40
+            v12
+            c0,14 8,26 20,34
+            l-58,170
+            c-7,20 4,42 24,49
+            c20,7 42,-4 49,-24
+            l62,-182
+            c5,1 10,1 15,1
+            c5,0 10,0 15,-1
+            l62,182
+            c7,20 29,31 49,24
+            c20,-7 31,-29 24,-49
+            l-58,-170
+            c12,-8 20,-20 20,-34
+            v-12
+            c0,-22 -18,-40 -40,-40
+            h-14
+            c-10,0 -19,4 -26,10
+            l-32,28
+            l-32,-28
+            c-7,-6 -16,-10 -26,-10
+            z
+
+            M184,224
+            h14
+            c4,0 8,2 11,4
+            l47,41
+            l47,-41
+            c3,-2 7,-4 11,-4
+            h14
+            c9,0 16,7 16,16
+            v12
+            c0,9 -7,16 -16,16
+            h-20
+            l-52,46
+            l-52,-46
+            h-20
+            c-9,0 -16,-7 -16,-16
+            v-12
+            c0,-9 7,-16 16,-16z" />
+
+    <!-- Inner adjust knob -->
+    <path
+        android:fillColor="#FF0B1220"
+        android:pathData="M256,270
+            a12,12 0 1,0 0,24
+            a12,12 0 1,0 0,-24z" />
+
+    </group>
+</vector>

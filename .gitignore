@@ -1,3 +1,48 @@
+# Laravel
+/vendor
+/node_modules
+/public/storage
+/storage/*.key
+/storage/app/public
+/storage/framework/cache/data
+/storage/framework/sessions
+/storage/framework/views
+/storage/logs
+
+# Environment files
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+
+# Composer
+composer.lock
+
+# NPM
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# IDEs
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+/phpunit.xml
+
+# Sail
+/docker-compose.override.yml
+
+# Laravel Mix
+/public/hot
+/public/mix-manifest.json
+
 *.iml
 .gradle
 /local.properties
@@ -7,7 +52,6 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
 /build
 /captures
 .externalNativeBuild
